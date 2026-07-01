@@ -1,0 +1,38 @@
+{
+  "name": "ai-flipbook-video-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vietnamese vertical 9:16 knowledge video studio using AI-generated flipbook frames",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev:studio & npm run dev:worker",
+    "dev:studio": "npm run dev --workspace=apps/studio",
+    "dev:worker": "npm run dev --workspace=apps/worker",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "eslint --max-warnings 0",
+    "typecheck": "tsc --build",
+    "test": "vitest run",
+    "format:check": "prettier --check \"**/*.{ts,tsx,json,md}\"",
+    "db:generate": "dotenv -e apps/studio/.env -- prisma generate --schema=apps/studio/prisma/schema.prisma",
+    "db:migrate": "dotenv -e apps/studio/.env -- prisma migrate deploy --schema=apps/studio/prisma/schema.prisma",
+    "db:migrate:dev": "dotenv -e apps/studio/.env -- prisma migrate dev --schema=apps/studio/prisma/schema.prisma"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@eslint/js": "^9.28.0",
+    "dotenv-cli": "^8.0.0",
+    "eslint": "^9.28.0",
+    "globals": "^16.2.0",
+    "prettier": "^3.5.0",
+    "prisma": "^6.9.0",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.33.0",
+    "vitest": "^3.2.0"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules
+.next
+dist
+coverage
+storage
+*.db
+pnpm-lock.yaml
+package-lock.json

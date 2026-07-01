@@ -1,0 +1,21 @@
+// Prisma schema for AI Flipbook Video Studio
+// Phase 1: Minimal schema with SystemMeta table for health/migration baseline.
+// Domain models (Channel, Project, Scene, etc.) will be added in Phase 2+.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// System metadata key-value store.
+/// Used for health checks and migration verification.
+/// Not for domain data — domain models are added in later phases.
+model SystemMeta {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

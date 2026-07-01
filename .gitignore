@@ -1,0 +1,29 @@
+# Dependencies and builds
+node_modules/
+.next/
+dist/
+coverage/
+.turbo/
+*.tsbuildinfo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local app data and rendered media
+storage/*
+!storage/.gitkeep
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Logs and OS/editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.codex-log/

@@ -1,0 +1,16 @@
+{
+  "name": "@flipbook/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "dev": "node --watch --import tsx src/index.ts",
+    "build": "tsc --build",
+    "check": "tsc --noEmit",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "tsx": "^4.19.0"
+  }
+}
